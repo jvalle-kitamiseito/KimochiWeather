@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>キモチ天気予報</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg class="sun-icon" viewBox="0 0 100 100">
+          <g fill="#FF9D24">
+            <rect x="46" y="2" width="8" height="20" rx="4" />
+            <rect x="46" y="78" width="8" height="20" rx="4" />
+            <rect x="2" y="46" width="20" height="8" rx="4" />
+            <rect x="78" y="46" width="20" height="8" rx="4" />
+            <rect
+              x="46"
+              y="2"
+              width="8"
+              height="20"
+              rx="4"
+              transform="rotate(45 50 50)"
+            />
+            <rect
+              x="46"
+              y="2"
+              width="8"
+              height="20"
+              rx="4"
+              transform="rotate(135 50 50)"
+            />
+            <rect
+              x="46"
+              y="2"
+              width="8"
+              height="20"
+              rx="4"
+              transform="rotate(225 50 50)"
+            />
+            <rect
+              x="46"
+              y="2"
+              width="8"
+              height="20"
+              rx="4"
+              transform="rotate(315 50 50)"
+            />
+          </g>
+          <circle cx="50" cy="50" r="29" fill="#FF9D24" />
+          <circle cx="50" cy="50" r="24" fill="#FFD84D" />
+          <path
+            d="M35 47 Q40 40 45 47 M55 47 Q60 40 65 47"
+            fill="none"
+            stroke="#D87918"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M39 59 Q50 69 61 59"
+            fill="none"
+            stroke="#D87918"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+        キモチ天気予報
+      </h1>
+      <p>今日の気分を天気で記録しよう！</p>
+    </header>
+
+    <main>
+      <!-- 今日の気分 -->
+      <section class="card">
+        <h2>今日のキモチは？</h2>
+        <p id="todayText"></p>
+
+        <div class="mood-list">
+          <button class="mood-button" data-mood="5">☀️<span>快晴</span></button>
+          <button class="mood-button" data-mood="4">🌤️<span>晴れ</span></button>
+          <button class="mood-button" data-mood="3">
+            ☁️<span>くもり</span>
+          </button>
+          <button class="mood-button" data-mood="2">🌧️<span>雨</span></button>
+          <button class="mood-button" data-mood="1">⛈️<span>嵐</span></button>
+        </div>
+
+        <p id="moodMessage">天気を選んでください</p>
+
+        <h3>今日あったこと</h3>
+        <textarea
+          id="memo"
+          placeholder="今日の出来事を書いてみよう！"
+        ></textarea>
+
+        <h3>気分の理由は？</h3>
+
+        <div class="reason-list">
+          <label>
+            <input type="checkbox" name="reason" value="友達・人間関係" />
+            👫 友達・人間関係
+          </label>
+
+          <label>
+            <input type="checkbox" name="reason" value="勉強・学校" />
+            📚 勉強・学校
+          </label>
+
+          <label>
+            <input type="checkbox" name="reason" value="家族" />
+            🏠 家族
+          </label>
+
+          <label>
+            <input type="checkbox" name="reason" value="趣味・遊び" />
+            🎮 趣味・遊び
+          </label>
+
+          <label>
+            <input type="checkbox" name="reason" value="睡眠・体調" />
+            😴 睡眠・体調
+          </label>
+
+          <label>
+            <input type="checkbox" name="reason" value="特に理由はない" />
+            ✨ 特に理由はない
+          </label>
+        </div>
+
+        <button id="saveButton">記録を保存する</button>
+        <p id="saveMessage"></p>
+      </section>
+
+      <!-- カレンダー -->
+      <section class="card">
+        <h2>📅 キモチカレンダー</h2>
+
+        <div class="calendar-header">
+          <button id="prevMonth">◀</button>
+          <h3 id="monthText"></h3>
+          <button id="nextMonth">▶</button>
+        </div>
+
+        <div class="calendar" id="calendar"></div>
+      </section>
+
+      <!-- 記録の集計 -->
+      <section class="card">
+        <h2>📊 今月のキモチ</h2>
+        <p id="recordCount">記録：0日</p>
+        <div id="moodSummary"></div>
+      </section>
+      <!-- 気分の円グラフ -->
+      <section class="card">
+        <h2>🥧 今月の気分の割合</h2>
+
+        <div id="moodChart" class="mood-chart"></div>
+
+        <div id="chartLegend"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>キモチ天気予報 ☀️</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

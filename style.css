@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eaf5ff;
+  color: #333;
+  font-family: sans-serif;
+}
+
+header {
+  background: #75bdf5;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #00000015;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #398bc9;
+}
+
+.mood-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.mood-button {
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  padding: 12px 3px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.mood-button span {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.mood-button.selected {
+  background: #d9efff;
+  border-color: #399ee5;
+}
+
+#moodMessage {
+  color: #398bc9;
+  font-weight: bold;
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+  font-size: 15px;
+}
+
+#saveButton {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  background: #55a9e8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#saveButton:hover {
+  background: #318bd0;
+}
+
+#saveMessage {
+  text-align: center;
+  color: #329b65;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-header button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #d9efff;
+  cursor: pointer;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.calendar-day {
+  padding: 8px 2px;
+  border-radius: 8px;
+  background: #f1f7fc;
+  min-height: 65px;
+  font-size: 13px;
+}
+
+.calendar-day .weather {
+  display: block;
+  font-size: 22px;
+  margin-top: 5px;
+}
+
+.weekday {
+  font-weight: bold;
+  background: #d9efff;
+  min-height: auto;
+}
+
+.calendar-day.today {
+  border: 2px solid #55a9e8;
+}
+
+#moodSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.summary-item {
+  background: #eef7ff;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #777;
+}
+
+@media (max-width: 450px) {
+  .card {
+    padding: 15px;
+  }
+
+  .mood-button {
+    font-size: 23px;
+  }
+
+  .calendar-day {
+    min-height: 55px;
+    font-size: 11px;
+  }
+}
+/* 編集中の日付 */
+.calendar-day.editing {
+  outline: 3px solid #ff9800;
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+/* ==============================
+   気分の円グラフ
+============================== */
+
+.mood-chart {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: 20px auto;
+  background: #eeeeee;
+}
+
+/* グラフの説明 */
+#chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 説明の1項目 */
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+/* 色の四角 */
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* 日付を目立たせる */
+#todayText {
+  font-size: 20px;
+  font-weight: bold;
+  color: #477fa8;
+  background-color: #fff3cd;
+  padding: 12px 16px;
+  border-radius: 10px;
+  display: inline-block;
+  margin: 10px 0 20px;
+}
+
+/* タイトルの太陽アイコン */
+.sun-icon {
+  width: 55px;
+  height: 55px;
+  vertical-align: middle;
+  margin-right: 8px;
+  filter: drop-shadow(0 3px 4px rgba(255, 152, 0, 0.4));
+}
